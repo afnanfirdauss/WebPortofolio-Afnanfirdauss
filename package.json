@@ -1,6 +1,14 @@
 {
-  "dependencies": {
-    "@tailwindcss/vite": "^4.3.5",
-    "tailwindcss": "^4.3.5"
+  "name": "afnanfirdaus-website",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "npm run dev --prefix Portofolio-Afnanfirdaus",
+    "build": "npm install --prefix Portofolio-Afnanfirdaus --no-audit --no-fund && npm run build --prefix Portofolio-Afnanfirdaus && node -e \"require('node:fs').cpSync('Portofolio-Afnanfirdaus/dist', 'dist', { recursive: true })\"",
+    "preview": "npm run preview --prefix Portofolio-Afnanfirdaus",
+    "lint": "npm run lint --prefix Portofolio-Afnanfirdaus"
   }
 }

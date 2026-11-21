@@ -1,0 +1,31 @@
+# Afnan Firdaus | Portofolio
+
+> Afnan Firdaus is a full-stack developer based in Indonesia. This portfolio covers selected projects, technology skills, certificates, working process, FAQ, and contact, with a downloadable CV.
+
+Canonical site: https://afnanfirdaus.pages.dev/
+Languages: Bahasa Indonesia (`?lang=id`) and English (`?lang=en`). Every view has an ID/EN switch.
+Contact: afnanfirdaus@gmail.com · WhatsApp link available on the contact section.
+
+## Sections
+- Hero: introduction and primary actions beside a static square portrait (no text overlap).
+- About: background, toolkit, and key numbers.
+- Project: filterable selected work with detail panels (challenge, solution, result).
+- Skills: technology logos for the tools in the working stack.
+- Certificate: course and certification highlights.
+- Process: Talk → Plan → Build → Ship.
+- FAQ: common questions about scope, stack, timeline, and how to start.
+- Contact: direct email, WhatsApp, a prefilled WhatsApp message form, and a CV download button.
+
+## Selected projects
+- GoWisata — online travel ticket booking system (HTML, CSS, JavaScript, Tailwind CSS).
+- Jelajah Nusantara — travel discovery landing page (HTML, CSS, JavaScript).
+- MediQueue — patient registration and queue system (Laravel, React, Tailwind CSS).
+Each project card links directly to its GitHub repository.
+
+## Stack
+React, JavaScript, Tailwind CSS, PHP, Laravel, MySQL, REST API, UI design, responsive layout, motion detail.
+
+## Notes
+- Projects and the certificate use real screenshots/images from `public/screenshots/`; the WhatsApp number is still a placeholder in `src/data.js`.
+- The downloadable CV is `public/cv/CV-Muhamad-Afnan-Firdaus.pdf` (moved from `src/assets/CV/`).
+- Replace `https://afnanfirdaus.pages.dev/` in `index.html`, `public/sitemap.xml`, and `public/robots.txt` with the production domain.
