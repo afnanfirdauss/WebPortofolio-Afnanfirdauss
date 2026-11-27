@@ -1,88 +1,127 @@
 import { useEffect, useRef, useState } from 'react'
 
-export default function Preloader({ onFinish, labels }) {
-  const numberRef = useRef(null)
+const COLUMN_COUNT = 6
+const REVEAL_MS = 320 + 800 + (COLUMN_COUNT - 1) * 65 + 120
+
+export default function Preloader({ label }) {
+  const [phase, setPhase] = useState(() =>
+    typeof document !== 'undefined' &&
+    document.documentElement.classList.contains('ld')
+      ? 'loading'
+      : 'done',
+  )
+  const [progress, setProgress] = useState(0)
   const barRef = useRef(null)
-  const percentRef = useRef(null)
-  const statusRef = useRef(null)
-  const [exiting, setExiting] = useState(false)
 
   useEffect(() => {
-    const duration = 2200
-    const intervalTime = 16
-    const steps = Math.ceil(duration / intervalTime)
-    const timers = []
-    let current = 0
-    let lastValue = -1
+    if (phase === 'done') {
+      document.documentElement.classList.add('hero-ready')
+    }
+  }, [phase])
 
-    const interval = setInterval(() => {
-      current += 1
-      const t = Math.min(current / steps, 1)
-      // smoothstep: mulai pelan, cepat di tengah, pelan lagi di akhir
-      const eased = t * t * (3 - 2 * t)
-      const value = Math.round(eased * 100)
+  useEffect(() => {
+    if (phase === 'done') return undefined
 
-      if (value !== lastValue) {
-        lastValue = value
+    const root = document.documentElement
+    root.classList.add('ld')
 
-        if (numberRef.current) {
-          numberRef.current.textContent = String(value).padStart(3, '0')
-        }
-        if (percentRef.current) {
-          percentRef.current.textContent = `${value}%`
-        }
-        if (barRef.current) {
-          barRef.current.style.width = `${value}%`
-        }
+    let raf = 0
+    let finishTimer = 0
+    let revealTimer = 0
+    let failsafe = 0
+    let finished = false
+    let loaded = document.readyState === 'complete'
+    const startedAt = performance.now()
+
+    const setBar = (value) => {
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${value})`
       }
+    }
 
-      if (t >= 1) {
-        clearInterval(interval)
-        if (statusRef.current) {
-          statusRef.current.textContent = labels.ready
-        }
-        timers.push(setTimeout(() => setExiting(true), 240))
-        timers.push(setTimeout(onFinish, 1160))
-      }
-    }, intervalTime)
+    const onLoad = () => {
+      loaded = true
+    }
+    window.addEventListener('load', onLoad)
+
+    const reveal = () => {
+      const finishTimerId = window.setTimeout(() => {
+        setPhase('reveal')
+
+        revealTimer = window.setTimeout(() => {
+          root.classList.remove('ld')
+          root.classList.add('hero-ready')
+          setPhase('done')
+        }, REVEAL_MS)
+      }, 280)
+
+      finishTimer = finishTimerId
+    }
+
+    const finish = () => {
+      if (finished) return
+      finished = true
+      cancelAnimationFrame(raf)
+      setProgress(100)
+      setBar(1)
+      reveal()
+    }
+
+    const tick = () => {
+      if (finished) return
+
+      const elapsed = performance.now() - startedAt
+      const eased = 1 - (1 - Math.min(1, elapsed / 1600)) ** 3
+      const value = Math.min(eased, loaded ? 1 : 0.92)
+
+      setProgress(Math.round(value * 100))
+      setBar(value)
+
+      if (value >= 1 || elapsed > 7000) finish()
+      else raf = requestAnimationFrame(tick)
+    }
+
+    raf = requestAnimationFrame(tick)
+    failsafe = window.setTimeout(finish, 12000)
 
     return () => {
-      clearInterval(interval)
-      timers.forEach(clearTimeout)
+      finished = true
+      cancelAnimationFrame(raf)
+      clearTimeout(finishTimer)
+      clearTimeout(revealTimer)
+      clearTimeout(failsafe)
+      window.removeEventListener('load', onLoad)
+      root.classList.remove('ld')
     }
-  }, [labels.ready, onFinish])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  if (phase === 'done') return null
 
   return (
-    <div
-      className={`preloader${exiting ? ' is-exiting' : ''}`}
-      role="status"
-      aria-live="polite"
-      aria-label={`${labels.loading} 0%`}
-    >
-      <div className="preloader-inner">
-        <div className="preloader-top">
-          <span>AFNAN FIRDAUS</span>
-          <span>{labels.right}</span>
-        </div>
+    <div className={`loader${phase === 'reveal' ? ' reveal' : ''}`} aria-hidden="true">
+      <div className="ld-cols">
+        {Array.from({ length: COLUMN_COUNT }, (_, index) => (
+          <i key={index} style={{ '--i': index }} />
+        ))}
+      </div>
 
-        <div className="preloader-count">
-          <b ref={numberRef}>000</b>
-          <span>%</span>
-        </div>
+      <div className="ld-content">
+        <b className="ld-name">
+          AFNAN<span>/DEV</span>
+        </b>
+      </div>
 
-        <div className="preloader-bar-row">
-          <div className="preloader-bar">
-            <i ref={barRef} />
-          </div>
-          <span className="preloader-percent" ref={percentRef}>
-            0%
-          </span>
-        </div>
+      <div className="ld-meta">
+        <span>{label}</span>
+        <b>
+          {progress}
+          <small>%</small>
+        </b>
+      </div>
 
-        <div className="preloader-bottom">
-          <span>{labels.loading}</span>
-          <span ref={statusRef}>{labels.preparing}</span>
-        </div>
+      <div className="ld-bar">
+        <i ref={barRef} />
       </div>
     </div>
   )

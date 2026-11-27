@@ -1,7 +1,5 @@
-import { useEffect, useState } from 'react'
-import ProjectVisual from './ProjectVisual'
-import GitHubLink from './GitHubLink'
-import TechIcon from './TechIcon'
+import { useEffect } from 'react'
+import { CloseIcon, ExternalIcon, GithubIcon } from './Icons'
 
 export default function ProjectModal({
   project,
@@ -13,191 +11,123 @@ export default function ProjectModal({
   hasPrev,
   hasNext,
 }) {
-  const info = project.detail[lang]
-  const gallery = project.gallery ?? []
-  const [lightbox, setLightbox] = useState(null)
-
   useEffect(() => {
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        if (lightbox !== null) setLightbox(null)
-        else onClose()
-      }
-      if (lightbox === null && event.key === 'ArrowLeft' && hasPrev) onPrev()
-      if (lightbox === null && event.key === 'ArrowRight' && hasNext) onNext()
+      if (event.key === 'Escape') onClose()
     }
+    document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [lightbox, onClose, onPrev, onNext, hasPrev, hasNext])
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [onClose])
+
+  if (!project) return null
+
+  const detail = lang === 'id' ? project.detail?.id : project.detail?.en
+  const highlights = lang === 'id' ? project.highlights?.id : project.highlights?.en
+  const description = lang === 'id' ? project.description?.id : project.description?.en
+  const role = lang === 'id' ? project.role?.id : project.role?.en
 
   return (
-    <div
-      className="project-modal"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose()
-      }}
-    >
-      <div
-        className="modal-panel"
-        role="dialog"
-        aria-modal="true"
-        aria-label={`${project.name} — ${t.projects.detail}`}
-      >
-        <div className="modal-head">
-          <div>
-            <span className="modal-eyebrow">
-              {project.number} / {project.type}
+    <div className="md" onClick={onClose} role="presentation">
+      <div className="md-bg" aria-hidden="true" />
+      <article className="md-p" onClick={(event) => event.stopPropagation()}>
+        <button type="button" className="md-x" onClick={onClose} aria-label={t.projects.close}>
+          <CloseIcon />
+        </button>
+
+        <div className="md-c">
+          <div className="md-meta">
+            <span>{project.number} / {project.type}</span>
+            <span>{project.year}</span>
+          </div>
+
+          <h2>{project.name}</h2>
+          <p className="md-lead">{description}</p>
+
+          <div className="md-sub">
+            <span>
+              <b>{t.projects.role}</b> {role}
             </span>
-            <h3>{project.name}</h3>
-          </div>
-          <div className="modal-head-actions">
-            <GitHubLink href={project.github} label={project.name} />
-            <button
-              className="modal-nav"
-              type="button"
-              onClick={onPrev}
-              disabled={!hasPrev}
-              aria-label={t.projects.prev}
-            >
-              ←
-            </button>
-            <button
-              className="modal-nav"
-              type="button"
-              onClick={onNext}
-              disabled={!hasNext}
-              aria-label={t.projects.next}
-            >
-              →
-            </button>
-            <button
-              className="modal-close"
-              type="button"
-              onClick={onClose}
-              aria-label={t.projects.close}
-            >
-              ×
-            </button>
-          </div>
-        </div>
-
-        <div className="modal-grid">
-          <div className="modal-art">
-            <ProjectVisual type={project.visual} image={project.image} alt={project.name} />
+            <span>
+              <b>{t.projects.year}</b> {project.year}
+            </span>
+            <span className="md-bundle">
+              <b>{t.projects.stack}</b>
+              <span>{project.tech.join(' · ')}</span>
+            </span>
           </div>
 
-          <div className="modal-body">
-            <p className="modal-lead">{project.description[lang]}</p>
+          <div className="pd-cover-wrap">
+            <img className="pd-cover" src={project.image} alt={project.name} />
+          </div>
 
-            <div className="modal-facts">
+          {detail && (
+            <div className="md-detail">
               <div>
-                <small>{t.projects.year}</small>
-                <strong>{project.year}</strong>
+                <span>{t.projects.challenge}</span>
+                <p>{detail.challenge}</p>
               </div>
               <div>
-                <small>{t.projects.role}</small>
-                <strong>{project.role[lang]}</strong>
+                <span>{t.projects.solution}</span>
+                <p>{detail.solution}</p>
+              </div>
+              <div>
+                <span>{t.projects.result}</span>
+                <p>{detail.result}</p>
               </div>
             </div>
+          )}
 
-            <div className="modal-section">
-              <h4>{t.projects.skills}</h4>
-              <div className="tech-chip-list">
-                {project.tech.map((tech) => (
-                  <span key={tech}>
-                    <TechIcon tech={tech} size={14} /> {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="modal-section">
-              <h4>{t.projects.highlights}</h4>
-              <ul className="highlight-list">
-                {project.highlights[lang].map((item) => (
-                  <li key={item}>{item}</li>
+          {highlights?.length > 0 && (
+            <div className="md-block">
+              <h3>{t.projects.highlights}</h3>
+              <ul className="md-highlights">
+                {highlights.map((item, index) => (
+                  <li key={index}>{item}</li>
                 ))}
               </ul>
             </div>
+          )}
 
-            <div className="modal-section">
-              <h4>{t.projects.gallery}</h4>
-              <div className="modal-gallery">
-                {gallery.map((item, index) => (
-                  <button
-                    className={`gallery-thumb gallery-art-${index}`}
-                    key={item.en}
-                    type="button"
-                    onClick={() => setLightbox(index)}
-                    aria-label={item[lang]}
-                  >
-                    {item.image && (
-                      <img src={item.image} alt={item[lang]} loading="lazy" />
-                    )}
-                    <span>{item[lang]}</span>
-                  </button>
+          {project.gallery?.length > 0 && (
+            <div className="md-block">
+              <h3>{t.projects.gallery}</h3>
+              <div className="pd-shots">
+                {project.gallery.map((shot, index) => (
+                  <figure key={index}>
+                    <img src={shot.image} alt={lang === 'id' ? shot.id : shot.en} loading="lazy" />
+                    <figcaption>{lang === 'id' ? shot.id : shot.en}</figcaption>
+                  </figure>
                 ))}
               </div>
             </div>
+          )}
 
-            <div className="detail-block">
-              <h4>{t.projects.challenge}</h4>
-              <p>{info.challenge}</p>
-            </div>
-            <div className="detail-block">
-              <h4>{t.projects.solution}</h4>
-              <p>{info.solution}</p>
-            </div>
-            <div className="detail-block">
-              <h4>{t.projects.result}</h4>
-              <p>{info.result}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {lightbox !== null && (
-        <div
-          className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={gallery[lightbox][lang]}
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setLightbox(null)
-          }}
-        >
-          <button
-            className="lightbox-close"
-            type="button"
-            onClick={() => setLightbox(null)}
-            aria-label={t.projects.close}
-          >
-            ×
-          </button>
-          <button
-            className="lightbox-nav lightbox-prev"
-            type="button"
-            onClick={() => setLightbox((i) => (i - 1 + gallery.length) % gallery.length)}
-            aria-label={t.projects.prev}
-          >
-            ←
-          </button>
-          <div className={`lightbox-art gallery-art-${lightbox}`}>
-            {gallery[lightbox].image && (
-              <img src={gallery[lightbox].image} alt={gallery[lightbox][lang]} />
+          <div className="md-foot">
+            {project.github && (
+              <a className="btn-w" href={project.github} target="_blank" rel="noreferrer">
+                <GithubIcon /> {lang === 'id' ? 'Lihat Repositori' : 'View repository'}
+                <ExternalIcon />
+              </a>
             )}
-            <span>{gallery[lightbox][lang]}</span>
+            <button type="button" className="btn-o" onClick={onClose}>
+              {t.projects.close}
+            </button>
           </div>
-          <button
-            className="lightbox-nav lightbox-next"
-            type="button"
-            onClick={() => setLightbox((i) => (i + 1) % gallery.length)}
-            aria-label={t.projects.next}
-          >
-            →
-          </button>
+
+          <div className="md-nav">
+            <button type="button" onClick={onPrev} disabled={!hasPrev}>
+              ← {t.projects.prev}
+            </button>
+            <button type="button" onClick={onNext} disabled={!hasNext}>
+              {t.projects.next} →
+            </button>
+          </div>
         </div>
-      )}
+      </article>
     </div>
   )
 }

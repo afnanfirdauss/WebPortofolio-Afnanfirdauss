@@ -1,97 +1,131 @@
 import { useEffect, useState } from 'react'
 
-const NAV_LINKS = ['about', 'projects', 'skills', 'certificates', 'process', 'faq', 'contact']
+const ID_LABELS = ['Tentang', 'Proyek', 'Keahlian', 'Sertifikat', 'Proses', 'FAQ', 'Kontak']
+const LINKS = ['#about', '#projects', '#skills', '#certificates', '#process', '#faq', '#contact']
 
-function Navbar({ lang, t, theme, onToggleTheme, onToggleLang }) {
-  const [menuOpen, setMenuOpen] = useState(false)
+function SunIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" />
+    </svg>
+  )
+}
+
+function MoonIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+    </svg>
+  )
+}
+
+export default function Navbar({ lang, theme, onToggleLang, onToggleTheme, t }) {
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
+  const labels = lang === 'id' ? ID_LABELS : t.nav
 
   useEffect(() => {
-    if (!menuOpen) return undefined
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const closeMenu = () => setOpen(false)
+
+  useEffect(() => {
+    if (!open) return undefined
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
 
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') setMenuOpen(false)
+      if (event.key === 'Escape') setOpen(false)
     }
     const onResize = () => {
-      if (window.innerWidth > 900) setMenuOpen(false)
+      if (window.innerWidth > 900) setOpen(false)
     }
 
     window.addEventListener('keydown', onKeyDown)
     window.addEventListener('resize', onResize)
     return () => {
+      document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('resize', onResize)
     }
-  }, [menuOpen])
-
-  const menuLabel = menuOpen
-    ? lang === 'id'
-      ? 'Tutup navigasi'
-      : 'Close navigation'
-    : lang === 'id'
-      ? 'Buka navigasi'
-      : 'Open navigation'
+  }, [open])
 
   return (
-    <header className="navbar section-wrap">
-      <a className="brand" href="#home" onClick={() => setMenuOpen(false)}>
-        AF<span>.</span>
+    <header className={`nav${scrolled ? ' sc' : ''}${open ? ' open' : ''}`}>
+      <a className="brand" href="#home" onClick={closeMenu}>
+        AFNAN<span>/DEV</span>
       </a>
 
-      <nav
-        id="primary-nav"
-        className={menuOpen ? 'is-open' : ''}
-        aria-label="Main navigation"
-      >
-        {t.nav.map((label, index) => (
-          <a
-            key={label}
-            href={`#${NAV_LINKS[index]}`}
-            onClick={() => setMenuOpen(false)}
-          >
-            {label}
+      <nav className="nav-links" aria-label="Main navigation">
+        {LINKS.map((href, index) => (
+          <a key={href} href={href} onClick={closeMenu}>
+            {labels[index]}
           </a>
         ))}
       </nav>
 
-      <div className="site-tools">
+      <div className="nav-actions">
+        <div className="lang-sw" aria-label="Language">
+          <button
+            type="button"
+            className={lang === 'id' ? 'on' : ''}
+            onClick={() => onToggleLang('id')}
+            aria-pressed={lang === 'id'}
+          >
+            ID
+          </button>
+          <button
+            type="button"
+            className={lang === 'en' ? 'on' : ''}
+            onClick={() => onToggleLang('en')}
+            aria-pressed={lang === 'en'}
+          >
+            EN
+          </button>
+        </div>
+
         <button
-          className="icon-btn"
           type="button"
+          className="theme-sw"
           onClick={onToggleTheme}
-          aria-label={theme === 'dark' ? 'Light theme' : 'Dark theme'}
-          title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
+          aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
         >
-          {theme === 'dark' ? '☀' : '☾'}
+          {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
         </button>
+
+        <a className="nav-cta" href="#contact" onClick={closeMenu}>
+          {lang === 'id' ? 'Mulai Proyek' : 'Start a project'}
+        </a>
+
         <button
-          className="icon-btn lang-btn"
           type="button"
-          onClick={onToggleLang}
-          aria-label="Switch language"
-          title="Switch language"
+          className="burger"
+          onClick={() => setOpen((value) => !value)}
+          aria-label="Toggle menu"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
         >
-          {lang === 'id' ? 'EN' : 'ID'}
+          <i />
+          <i />
         </button>
       </div>
 
-      <a className="nav-cta" href="#contact">
-        {t.hero.talk.toUpperCase()} <span>↗</span>
-      </a>
-
-      <button
-        className="icon-btn nav-toggle"
-        type="button"
-        aria-label={menuLabel}
-        aria-expanded={menuOpen}
-        aria-controls="primary-nav"
-        onClick={() => setMenuOpen((open) => !open)}
-      >
-        <span />
-        <span />
-        <span />
-      </button>
+      <div id="mobile-menu" className={`mmenu${open ? ' open' : ''}`}>
+        {LINKS.map((href, index) => (
+          <a key={href} href={href} onClick={closeMenu}>
+            {labels[index]}
+          </a>
+        ))}
+        <a className="nav-cta" href="#contact" onClick={closeMenu}>
+          {lang === 'id' ? 'Mulai Proyek' : 'Start a project'}
+        </a>
+      </div>
     </header>
   )
 }
-
-export default Navbar

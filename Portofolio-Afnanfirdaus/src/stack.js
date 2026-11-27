@@ -1,4 +1,4 @@
-// Stack used across the ticker and the skill chips.
+﻿// Stack used across the ticker and the skill chips.
 export const stack = [
   'Python',
   'React',

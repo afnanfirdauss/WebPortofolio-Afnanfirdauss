@@ -1,25 +1,46 @@
-export default function Footer({ t }) {
+import { GithubIcon, ArrowUpRight } from './Icons'
+import { EMAIL, WHATSAPP_NUMBER } from '../data'
+
+export default function Footer({ lang }) {
   return (
-    <footer className="footer section-wrap">
-      <a className="brand" href="#home">
-        AF<span>.</span>
-      </a>
+    <footer className="ft">
+      <div className="sec-wrap">
+        <div className="ft-grid">
+          <div>
+            <h2>Muhamad Afnan Firdaus</h2>
+            <p>
+              {lang === 'id'
+                ? 'Membangun pengalaman web yang rapi, cepat, dan bermakna.'
+                : 'Building web experiences that are polished, fast, and meaningful.'}
+            </p>
+          </div>
 
-      <div className="social-links">
-        <a href="https://github.com/afnanfirdauss" target="_blank" rel="noreferrer">
-          GITHUB
-        </a>
-        <a href="www.linkedin.com/in/afnan-firdaus-884512451" target="_blank" rel="noreferrer">
-          LINKEDIN
-        </a>
-        <a href="https://www.instagram.com/mhmdafnnfrds" target="_blank" rel="noreferrer">
-          INSTAGRAM
-        </a>
+          <div className="ft-links">
+            <a href="https://github.com/afnanfirdauss" target="_blank" rel="noreferrer">
+              <GithubIcon /> GitHub <ArrowUpRight />
+            </a>
+            <a href={`mailto:${EMAIL}`}>
+              Email <ArrowUpRight />
+            </a>
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              WhatsApp <ArrowUpRight />
+            </a>
+          </div>
+
+          <a className="back-top" href="#home">
+            {lang === 'id' ? 'KEMBALI KE ATAS' : 'BACK TO TOP'} <span aria-hidden="true">↑</span>
+          </a>
+        </div>
+
+        <div className="copy">
+          <span>© {new Date().getFullYear()} Muhamad Afnan Firdaus</span>
+          <span>{lang === 'id' ? 'DIBUAT DENGAN REACT & TAILWIND' : 'BUILT WITH REACT & TAILWIND'}</span>
+        </div>
       </div>
-
-      <a className="back-top" href="#home">
-        {t.footer.back} ↑
-      </a>
     </footer>
   )
 }

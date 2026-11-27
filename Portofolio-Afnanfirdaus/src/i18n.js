@@ -1,11 +1,11 @@
-export const defaultLang = 'id'
+﻿export const defaultLang = 'id'
 
 export const translations = {
   id: {
     meta: {
       title: 'Afnan Firdaus | Portofolio',
       description:
-        'Portofolio Afnan Firdaus — full-stack developer yang membangun pengalaman web modern, responsif, dan detail.',
+        'Portofolio Afnan Firdaus ΓÇö full-stack developer yang membangun pengalaman web modern, responsif, dan detail.',
     },
     nav: ['About', 'Project', 'Skill', 'Certificate', 'Process', 'FAQ', 'Contact'],
     pages: {
@@ -36,10 +36,30 @@ export const translations = {
         title: 'Belajar yang terus berlanjut.',
         lead: 'Sertifikat yang saya peroleh sepanjang perjalanan belajar dan berkarya.',
       },
+      services: {
+        crumb: 'LAYANAN',
+        title: 'Dari ide menjadi produk.',
+        lead: 'Riset, desain, dan kode produksi dalam satu alur kerja yang jelas.',
+      },
+      skills: {
+        crumb: 'KEAHLIAN',
+        title: 'Tool yang saya pakai.',
+        lead: 'Teknologi yang saya pilih sesuai kebutuhan proyek, bukan kebiasaan saja.',
+      },
+      process: {
+        crumb: 'PROSES',
+        title: 'Cara saya bekerja.',
+        lead: 'Empat langkah sederhana dari ide hingga produksi.',
+      },
+      faq: {
+        crumb: 'FAQ',
+        title: 'Pertanyaan umum.',
+        lead: 'Jawaban singkat sebelum kita mulai bekerja sama.',
+      },
       contact: {
         crumb: 'KONTAK',
         title: 'Mari kita bahas ide Anda.',
-        lead: 'Ceritakan kebutuhan proyek Anda — saya siap membantu mewujudkannya.',
+        lead: 'Ceritakan kebutuhan proyek Anda ΓÇö saya siap membantu mewujudkannya.',
       },
       notFound: {
         crumb: 'TIDAK DITEMUKAN',
@@ -60,7 +80,7 @@ export const translations = {
       h1b: 'dengan',
       h1em: 'presisi.',
       intro:
-        'Halo, saya Afnan Firdaus — full-stack developer yang membangun pengalaman web modern, rapi, dan berguna.',
+        'Halo, saya Afnan Firdaus ΓÇö full-stack developer yang membangun pengalaman web modern, rapi, dan berguna.',
       cta: 'Lihat karya saya',
       talk: 'Mari bicara',
       base: 'BERDOMISILI DI INDONESIA',
@@ -119,6 +139,7 @@ export const translations = {
       skills: 'Keahlian',
       highlights: 'Sorotan',
       gallery: 'Tampilan',
+      back: 'Kembali ke proyek',
       prev: 'Sebelumnya',
       next: 'Berikutnya',
     },
@@ -171,7 +192,7 @@ export const translations = {
         },
         {
           q: 'Teknologi apa yang Anda pakai?',
-          a: 'React, JavaScript, Tailwind CSS, PHP, Laravel, dan MySQL — dipilih berdasarkan kebutuhan proyek.',
+          a: 'React, JavaScript, Tailwind CSS, PHP, Laravel, dan MySQL ΓÇö dipilih berdasarkan kebutuhan proyek.',
         },
         {
           q: 'Berapa lama pengerjaannya?',
@@ -203,7 +224,7 @@ export const translations = {
         template:
           'Halo Afnan, saya {name}. Saya ingin mendiskusikan sebuah proyek.\n\n{message}',
       },
-      bottom1: 'AFNAN FIRDAUS © 2026',
+      bottom1: 'AFNAN FIRDAUS ┬⌐ 2026',
       bottom2: 'DIBUAT DENGAN RASA PENASARAN DI INDONESIA',
     },
     footer: { back: 'KEMBALI KE ATAS' },
@@ -223,7 +244,7 @@ export const translations = {
     meta: {
       title: 'Afnan Firdaus | Portofolio',
       description:
-        'Afnan Firdaus — full-stack developer crafting modern, responsive, and detail-driven web experiences.',
+        'Afnan Firdaus ΓÇö full-stack developer crafting modern, responsive, and detail-driven web experiences.',
     },
     nav: ['About', 'Project', 'Skill', 'Certificate', 'Process', 'FAQ', 'Contact'],
     pages: {
@@ -254,10 +275,30 @@ export const translations = {
         title: 'Always learning.',
         lead: 'Certificates earned along the way through learning and building.',
       },
+      services: {
+        crumb: 'SERVICES',
+        title: 'From idea to product.',
+        lead: 'Research, design, and production code in one clear workflow.',
+      },
+      skills: {
+        crumb: 'SKILLS',
+        title: 'The tools I use.',
+        lead: 'Technology chosen for the project, not out of habit.',
+      },
+      process: {
+        crumb: 'PROCESS',
+        title: 'How I work.',
+        lead: 'Four simple steps from idea to production.',
+      },
+      faq: {
+        crumb: 'FAQ',
+        title: 'Common questions.',
+        lead: 'Short answers before we start working together.',
+      },
       contact: {
         crumb: 'CONTACT',
         title: 'Let us talk about your idea.',
-        lead: 'Tell me about your project — I would love to help bring it to life.',
+        lead: 'Tell me about your project ΓÇö I would love to help bring it to life.',
       },
       notFound: {
         crumb: 'NOT FOUND',
@@ -278,7 +319,7 @@ export const translations = {
       h1b: 'experiences with',
       h1em: 'precision.',
       intro:
-        "Hello, I'm Afnan Firdaus — a full-stack developer building modern, polished, and useful web experiences.",
+        "Hello, I'm Afnan Firdaus ΓÇö a full-stack developer building modern, polished, and useful web experiences.",
       cta: 'Explore my work',
       talk: "Let's talk",
       base: 'BASED IN INDONESIA',
@@ -337,6 +378,7 @@ export const translations = {
       skills: 'Skills',
       highlights: 'Highlights',
       gallery: 'Views',
+      back: 'Back to projects',
       prev: 'Previous',
       next: 'Next',
     },
@@ -389,7 +431,7 @@ export const translations = {
         },
         {
           q: 'What technology do you use?',
-          a: 'React, JavaScript, Tailwind CSS, PHP, Laravel, and MySQL — selected based on the project requirements.',
+          a: 'React, JavaScript, Tailwind CSS, PHP, Laravel, and MySQL ΓÇö selected based on the project requirements.',
         },
         {
           q: 'How long does a project take?',
@@ -421,7 +463,7 @@ export const translations = {
         template:
           'Hi Afnan, I am {name}. I would like to discuss a project.\n\n{message}',
       },
-      bottom1: 'AFNAN FIRDAUS © 2026',
+      bottom1: 'AFNAN FIRDAUS ┬⌐ 2026',
       bottom2: 'MADE WITH CURIOSITY IN INDONESIA',
     },
     footer: { back: 'BACK TO TOP' },
