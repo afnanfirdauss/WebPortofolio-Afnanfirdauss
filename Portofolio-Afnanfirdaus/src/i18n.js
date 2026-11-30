@@ -5,7 +5,7 @@ export const translations = {
     meta: {
       title: 'Afnan Firdaus | Portofolio',
       description:
-        'Portofolio Afnan Firdaus ΓÇö full-stack developer yang membangun pengalaman web modern, responsif, dan detail.',
+        'Portofolio Afnan Firdaus — full-stack developer yang membangun pengalaman web modern, responsif, dan detail.',
     },
     nav: ['About', 'Project', 'Skill', 'Certificate', 'Process', 'FAQ', 'Contact'],
     pages: {
@@ -59,7 +59,7 @@ export const translations = {
       contact: {
         crumb: 'KONTAK',
         title: 'Mari kita bahas ide Anda.',
-        lead: 'Ceritakan kebutuhan proyek Anda ΓÇö saya siap membantu mewujudkannya.',
+        lead: 'Ceritakan kebutuhan proyek Anda — saya siap membantu mewujudkannya.',
       },
       notFound: {
         crumb: 'TIDAK DITEMUKAN',
@@ -80,7 +80,7 @@ export const translations = {
       h1b: 'dengan',
       h1em: 'presisi.',
       intro:
-        'Halo, saya Afnan Firdaus ΓÇö full-stack developer yang membangun pengalaman web modern, rapi, dan berguna.',
+        'Halo, saya Afnan Firdaus — full-stack developer yang membangun pengalaman web modern, rapi, dan berguna.',
       cta: 'Lihat karya saya',
       talk: 'Mari bicara',
       base: 'BERDOMISILI DI INDONESIA',
@@ -192,7 +192,7 @@ export const translations = {
         },
         {
           q: 'Teknologi apa yang Anda pakai?',
-          a: 'React, JavaScript, Tailwind CSS, PHP, Laravel, dan MySQL ΓÇö dipilih berdasarkan kebutuhan proyek.',
+          a: 'React, JavaScript, Tailwind CSS, PHP, Laravel, dan MySQL — dipilih berdasarkan kebutuhan proyek.',
         },
         {
           q: 'Berapa lama pengerjaannya?',
@@ -224,7 +224,7 @@ export const translations = {
         template:
           'Halo Afnan, saya {name}. Saya ingin mendiskusikan sebuah proyek.\n\n{message}',
       },
-      bottom1: 'AFNAN FIRDAUS ┬⌐ 2026',
+      bottom1: 'AFNAN FIRDAUS © 2026',
       bottom2: 'DIBUAT DENGAN RASA PENASARAN DI INDONESIA',
     },
     footer: { back: 'KEMBALI KE ATAS' },
@@ -244,7 +244,7 @@ export const translations = {
     meta: {
       title: 'Afnan Firdaus | Portofolio',
       description:
-        'Afnan Firdaus ΓÇö full-stack developer crafting modern, responsive, and detail-driven web experiences.',
+        'Afnan Firdaus — full-stack developer crafting modern, responsive, and detail-driven web experiences.',
     },
     nav: ['About', 'Project', 'Skill', 'Certificate', 'Process', 'FAQ', 'Contact'],
     pages: {
@@ -298,7 +298,7 @@ export const translations = {
       contact: {
         crumb: 'CONTACT',
         title: 'Let us talk about your idea.',
-        lead: 'Tell me about your project ΓÇö I would love to help bring it to life.',
+        lead: 'Tell me about your project — I would love to help bring it to life.',
       },
       notFound: {
         crumb: 'NOT FOUND',
@@ -319,7 +319,7 @@ export const translations = {
       h1b: 'experiences with',
       h1em: 'precision.',
       intro:
-        "Hello, I'm Afnan Firdaus ΓÇö a full-stack developer building modern, polished, and useful web experiences.",
+        "Hello, I'm Afnan Firdaus — a full-stack developer building modern, polished, and useful web experiences.",
       cta: 'Explore my work',
       talk: "Let's talk",
       base: 'BASED IN INDONESIA',
@@ -431,7 +431,7 @@ export const translations = {
         },
         {
           q: 'What technology do you use?',
-          a: 'React, JavaScript, Tailwind CSS, PHP, Laravel, and MySQL ΓÇö selected based on the project requirements.',
+          a: 'React, JavaScript, Tailwind CSS, PHP, Laravel, and MySQL — selected based on the project requirements.',
         },
         {
           q: 'How long does a project take?',
@@ -463,7 +463,7 @@ export const translations = {
         template:
           'Hi Afnan, I am {name}. I would like to discuss a project.\n\n{message}',
       },
-      bottom1: 'AFNAN FIRDAUS ┬⌐ 2026',
+      bottom1: 'AFNAN FIRDAUS © 2026',
       bottom2: 'MADE WITH CURIOSITY IN INDONESIA',
     },
     footer: { back: 'BACK TO TOP' },
