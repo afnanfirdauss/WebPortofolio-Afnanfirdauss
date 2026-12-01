@@ -1,8 +1,8 @@
 # Peta Teks Portofolio Afnan
 
-Dibuat: 2026-11-30.
+Diperbarui: 2026-12-01 (setelah membersihkan teks yang tidak dipakai).
 
-Nomor baris di bawah **berlaku pada saat file ini dibuat**. Kalau Anda sudah mengubah file, nomor bisa bergeser. Cara paling aman tetap: **Ctrl+Shift+F → tempel potongan kalimat yang terlihat di web**.
+Nomor baris di bawah **berlaku pada saat file ini diperbarui**. Kalau Anda sudah mengubah file, nomor bisa bergeser. Cara paling aman tetap: **Ctrl+Shift+F → tempel potongan kalimat yang terlihat di web**.
 
 ---
 
@@ -12,9 +12,9 @@ Nomor baris di bawah **berlaku pada saat file ini dibuat**. Kalau Anda sudah men
    `dist/` adalah hasil `npm run build` dan akan ditimpa.
 2. Sebagian besar teks UI ada di `src/i18n.js`.
 3. Di `i18n.js` ada dua bahasa:
-   - `id:` → baris **4–241**
-   - `en:` → baris **243–480**
-   - Saat ini: **baris EN = baris ID + 239**.
+   - `id:` → baris **4–159**
+   - `en:` → baris **161–316**
+   - Saat ini: **baris EN = baris ID + 157**.
 4. Kalau di komponen Anda melihat `{t.hero.intro}`, teks aslinya ada di `i18n.js` → key `hero.intro`.
 5. Kalau di komponen Anda melihat `{lang === 'id' ? 'A' : 'B'}`, **dua-duanya** harus diganti di komponen itu.
 6. Simpan dengan **UTF-8**. Karakter benar adalah `—` dan `©`.
@@ -29,164 +29,119 @@ Nomor baris di bawah **berlaku pada saat file ini dibuat**. Kalau Anda sudah men
 const t = translations[lang]
 ```
 
+### Yang sudah dibuang
+
+Teks berikut **sudah dihapus** karena tidak pernah tampil di web (jadi jangan dicari lagi):
+
+- `pages.*` — tidak ada halaman/routing; semua section ada di satu halaman.
+- `hero.h1a`, `hero.h1b`, `hero.h1em` (`presisi.` / `precision.`) — judul hero ditulis langsung di `HeroSection.jsx`.
+- `ticker` — isi ticker berasal dari `src/stack.js`, bukan `i18n.js`.
+- `preloader.right`, `preloader.preparing`, `preloader.ready` — yang dipakai hanya `preloader.loading`.
+- `projects.skills`, `projects.back`, `contact.whatsapp`, `contact.cta`.
+- `chat.*` — tombol chat memakai teks hardcode di `ChatWidget.jsx`.
+
 ---
 
 ## 1. Teks utama di `src/i18n.js`
 
-### Meta, nav, dan halaman
+### Meta dan navigasi
 
 | Key | Baris ID | Baris EN | Isi / contoh |
 |---|---:|---:|---|
-| `meta.title` | 6 | 245 | `Afnan Firdaus \| Portofolio` |
-| `meta.description` | 7–8 | 246–247 | `Portofolio Afnan Firdaus — full-stack developer ...` |
-| `nav` | 10 | 249 | About, Project, Skill, Certificate, Process, FAQ, Contact |
-| `pages.navAria` | 12 | 251 | Navigasi utama / Main navigation |
-| `pages.loading` | 13 | 252 | MEMUAT HALAMAN / LOADING PAGE |
-| `pages.home.crumb` | 15 | 254 | BERANDA / HOME |
-| `pages.home.title` | 16 | 255 | Halo, saya Afnan. / Hello, I am Afnan. |
-| `pages.home.lead` | 17 | 256 | Full-stack developer yang membangun ... |
-| `pages.home.explore` | 18 | 257 | JELAJAHI / EXPLORE |
-| `pages.home.exploreH2a` | 19 | 258 | Pilih satu / Pick a |
-| `pages.home.exploreH2em` | 20 | 259 | halaman. / page. |
-| `pages.home.exploreLead` | 21–22 | 260–261 | Setiap bagian punya halamannya sendiri ... |
-| `pages.about.crumb` | 25 | 264 | TENTANG / ABOUT |
-| `pages.about.title` | 26 | 265 | Developer yang berpikir desain. |
-| `pages.about.lead` | 27 | 266 | Sedikit cerita tentang cara saya bekerja ... |
-| `pages.projects.crumb` | 30 | 269 | PROYEK / PROJECTS |
-| `pages.projects.title` | 31 | 270 | Ide menjadi antarmuka. / Ideas into interfaces. |
-| `pages.projects.lead` | 32 | 271 | Jelajahi karya yang saya bangun ... |
-| `pages.certificates.crumb` | 35 | 274 | SERTIFIKAT / CERTIFICATES |
-| `pages.certificates.title` | 36 | 275 | Belajar yang terus berlanjut. / Always learning. |
-| `pages.certificates.lead` | 37 | 276 | Sertifikat yang saya peroleh ... |
-| `pages.services.crumb` | 40 | 279 | LAYANAN / SERVICES |
-| `pages.services.title` | 41 | 280 | Dari ide menjadi produk. / From idea to product. |
-| `pages.services.lead` | 42 | 281 | Riset, desain, dan kode produksi ... |
-| `pages.skills.crumb` | 45 | 284 | KEAHLIAN / SKILLS |
-| `pages.skills.title` | 46 | 285 | Tool yang saya pakai. / The tools I use. |
-| `pages.skills.lead` | 47 | 286 | Teknologi yang saya pilih sesuai kebutuhan ... |
-| `pages.process.crumb` | 50 | 289 | PROSES / PROCESS |
-| `pages.process.title` | 51 | 290 | Cara saya bekerja. / How I work. |
-| `pages.process.lead` | 52 | 291 | Empat langkah sederhana dari ide hingga produksi. |
-| `pages.faq.crumb` | 55 | 294 | FAQ |
-| `pages.faq.title` | 56 | 295 | Pertanyaan umum. / Common questions. |
-| `pages.faq.lead` | 57 | 296 | Jawaban singkat sebelum kita mulai bekerja sama. |
-| `pages.contact.crumb` | 60 | 299 | KONTAK / CONTACT |
-| `pages.contact.title` | 61 | 300 | Mari kita bahas ide Anda. / Let us talk about your idea. |
-| `pages.contact.lead` | 62 | 301 | Ceritakan kebutuhan proyek Anda — saya siap ... |
-| `pages.notFound.crumb` | 65 | 304 | TIDAK DITEMUKAN / NOT FOUND |
-| `pages.notFound.title` | 66 | 305 | Halaman tidak ditemukan. / Page not found. |
-| `pages.notFound.lead` | 67 | 306 | Halaman yang Anda cari tidak tersedia ... |
-| `pages.notFound.back` | 68 | 307 | Kembali ke beranda / Back to home |
+| `meta.title` | 6 | 163 | `Afnan Firdaus \| Portofolio` |
+| `meta.description` | 7–8 | 164–165 | `Portofolio Afnan Firdaus — full-stack developer ...` |
+| `nav` | 10 | 167 | About, Project, Skill, Certificate, Process, FAQ, Contact (dipakai versi EN; versi ID hardcode di `Navbar.jsx`) |
 
 ### Preloader dan Hero
 
 | Key | Baris ID | Baris EN | Isi / contoh |
 |---|---:|---:|---|
-| `preloader.right` | 72 | 311 | PORTFOLIO / 2026 |
-| `preloader.loading` | 73 | 312 | MEMUAT PENGALAMAN / LOADING EXPERIENCE |
-| `preloader.preparing` | 74 | 313 | MENYIAPKAN / PREPARING |
-| `preloader.ready` | 75 | 314 | SIAP / READY |
-| `hero.available` | 78 | 317 | TERSEDIA UNTUK PELUANG / AVAILABLE FOR OPPORTUNITIES |
-| `hero.h1a` | 79 | 318 | Membangun pengalaman digital / Crafting digital |
-| `hero.h1b` | 80 | 319 | dengan / experiences with |
-| `hero.h1em` | 81 | 320 | presisi. / precision. |
-| `hero.intro` | 82–83 | 321–322 | `Halo, saya Afnan Firdaus — full-stack developer ...` |
-| `hero.cta` | 84 | 323 | Lihat karya saya / Explore my work |
-| `hero.talk` | 85 | 324 | Mari bicara / Let's talk |
-| `hero.base` | 86 | 325 | BERDOMISILI DI INDONESIA / BASED IN INDONESIA |
-| `hero.scroll` | 87 | 326 | GULIR UNTUK MENJELAJAH / SCROLL TO EXPLORE |
-| `hero.rotatingPrefix` | 88 | 327 | Saya membangun / I build |
-| `hero.rotatingWords` | 89 | 328 | antarmuka web., sistem yang rapi., pengalaman digital. |
-| `hero.stats` | 90–95 | 329–334 | 04+, 03, 03, 100% + labelnya |
+| `preloader.loading` | 12 | 169 | MEMUAT PENGALAMAN / LOADING EXPERIENCE |
+| `hero.available` | 15 | 172 | TERSEDIA UNTUK PELUANG / AVAILABLE FOR OPPORTUNITIES |
+| `hero.intro` | 16–17 | 173–174 | `Halo, saya Afnan Firdaus — full-stack developer ...` |
+| `hero.cta` | 18 | 175 | Lihat karya saya / Explore my work |
+| `hero.talk` | 19 | 176 | Mari bicara / Let's talk |
+| `hero.base` | 20 | 177 | BERDOMISILI DI INDONESIA / BASED IN INDONESIA |
+| `hero.scroll` | 21 | 178 | GULIR UNTUK MENJELAJAH / SCROLL TO EXPLORE |
+| `hero.rotatingPrefix` | 22 | 179 | Saya membangun / I build |
+| `hero.rotatingWords` | 23 | 180 | antarmuka web., sistem yang rapi., pengalaman digital. |
+| `hero.stats` | 24–29 | 181–186 | 04+, 03, 03, 100% + labelnya |
 
-### Ticker, About, Projects, Skills, Certificates
+### About, Projects, Skills, Certificates
 
 | Key | Baris ID | Baris EN | Isi / contoh |
 |---|---:|---:|---|
-| `ticker` | 97–103 | 336–342 | PENGEMBANGAN FRONTEND, BERPIKIR UI / UX, ... |
-| `about.kicker` | 105 | 344 | TENTANG / ABOUT |
-| `about.h2a` | 106 | 345 | Developer yang berpikir desain. |
-| `about.h2em` | 107 | 346 | Detail yang jadi kebiasaan. |
-| `about.p1` | 108 | 347 | Saya suka mengubah ide menjadi produk digital ... |
-| `about.p2` | 109 | 348 | Toolkit saya mencakup React, Tailwind CSS, ... |
-| `about.link` | 110 | 349 | Mari berkolaborasi / Let's collaborate |
-| `about.stats` | 111–115 | 350–354 | 03+, 06+, 100% + labelnya |
-| `projects.kicker` | 118 | 357 | PROYEK / PROJECT |
-| `projects.h2a` | 119 | 358 | Ide menjadi / Ideas into |
-| `projects.h2em` | 120 | 359 | antarmuka. / interfaces. |
-| `projects.desc` | 121 | 360 | Beberapa karya yang saya bangun ... |
-| `projects.filters.*` | 122–127 | 361–366 | Semua, Web App, Landing Page, Sistem |
-| `projects.open` | 128 | 367 | Buka detail proyek / Open project detail |
-| `projects.detail` | 129 | 368 | Lihat detail / View detail |
-| `projects.close` | 130 | 369 | Tutup / Close |
-| `projects.challenge` | 131 | 370 | Tantangan / Challenge |
-| `projects.solution` | 132 | 371 | Solusi / Solution |
-| `projects.result` | 133 | 372 | Hasil / Result |
-| `projects.year` | 134 | 373 | Tahun / Year |
-| `projects.role` | 135 | 374 | Peran / Role |
-| `projects.stack` | 136 | 375 | Stack |
-| `projects.search` | 137 | 376 | Cari proyek... / Search projects... |
-| `projects.empty` | 138 | 377 | Tidak ada proyek yang cocok ... |
-| `projects.skills` | 139 | 378 | Keahlian / Skills |
-| `projects.highlights` | 140 | 379 | Sorotan / Highlights |
-| `projects.gallery` | 141 | 380 | Tampilan / Views |
-| `projects.back` | 142 | 381 | Kembali ke proyek / Back to projects |
-| `projects.prev` | 143 | 382 | Sebelumnya / Previous |
-| `projects.next` | 144 | 383 | Berikutnya / Next |
-| `skills.kicker` | 147 | 386 | KEAHLIAN / SKILLS |
-| `skills.h2a` | 148 | 387 | Tool yang saya / Tools I work |
-| `skills.h2em` | 149 | 388 | gunakan. / with. |
-| `skills.stack` | 150 | 389 | STACK / TEKNOLOGI |
-| `certificates.kicker` | 153 | 392 | SERTIFIKAT / CERTIFICATE |
-| `certificates.h2a` | 154 | 393 | Bukti / Proof of |
-| `certificates.h2em` | 155 | 394 | belajar. / learning. |
-| `certificates.desc` | 156 | 395 | Kursus dan sertifikat yang membentuk ... |
-| `certificates.completion` | 157 | 396 | SERTIFIKAT PENYELESAIAN / CERTIFICATE OF COMPLETION |
+| `about.kicker` | 32 | 189 | TENTANG / ABOUT |
+| `about.h2a` | 33 | 190 | Developer yang berpikir desain. |
+| `about.h2em` | 34 | 191 | Detail yang jadi kebiasaan. |
+| `about.p1` | 35 | 192 | Saya suka mengubah ide menjadi produk digital ... |
+| `about.p2` | 36 | 193 | Toolkit saya mencakup React, Tailwind CSS, ... |
+| `about.link` | 37 | 194 | Mari berkolaborasi / Let's collaborate |
+| `about.stats` | 38–42 | 195–199 | 03+, 06+, 100% + labelnya |
+| `projects.kicker` | 45 | 202 | PROYEK / PROJECT |
+| `projects.h2a` | 46 | 203 | Ide menjadi / Ideas into |
+| `projects.h2em` | 47 | 204 | antarmuka. / interfaces. |
+| `projects.desc` | 48 | 205 | Beberapa karya yang saya bangun ... |
+| `projects.filters.*` | 49–54 | 206–211 | Semua, Web App, Landing Page, Sistem |
+| `projects.open` | 55 | 212 | Buka detail proyek / Open project detail |
+| `projects.detail` | 56 | 213 | Lihat detail / View detail |
+| `projects.close` | 57 | 214 | Tutup / Close |
+| `projects.challenge` | 58 | 215 | Tantangan / Challenge |
+| `projects.solution` | 59 | 216 | Solusi / Solution |
+| `projects.result` | 60 | 217 | Hasil / Result |
+| `projects.year` | 61 | 218 | Tahun / Year |
+| `projects.role` | 62 | 219 | Peran / Role |
+| `projects.stack` | 63 | 220 | Stack |
+| `projects.search` | 64 | 221 | Cari proyek... / Search projects... |
+| `projects.empty` | 65 | 222 | Tidak ada proyek yang cocok ... |
+| `projects.highlights` | 66 | 223 | Sorotan / Highlights |
+| `projects.gallery` | 67 | 224 | Tampilan / Views |
+| `projects.prev` | 68 | 225 | Sebelumnya / Previous |
+| `projects.next` | 69 | 226 | Berikutnya / Next |
+| `skills.kicker` | 72 | 229 | KEAHLIAN / SKILLS |
+| `skills.h2a` | 73 | 230 | Tool yang saya / Tools I work |
+| `skills.h2em` | 74 | 231 | gunakan. / with. |
+| `skills.stack` | 75 | 232 | STACK / TEKNOLOGI (juga dipakai sebagai aria-label ticker) |
+| `certificates.kicker` | 78 | 235 | SERTIFIKAT / CERTIFICATE |
+| `certificates.h2a` | 79 | 236 | Bukti / Proof of |
+| `certificates.h2em` | 80 | 237 | belajar. / learning. |
+| `certificates.desc` | 81 | 238 | Kursus dan sertifikat yang membentuk ... |
+| `certificates.completion` | 82 | 239 | SERTIFIKAT PENYELESAIAN / CERTIFICATE OF COMPLETION |
 
-### Process, FAQ, Contact, Footer, Chat
+### Process, FAQ, Contact, Footer
 
 | Key | Baris ID | Baris EN | Isi / contoh |
 |---|---:|---:|---|
-| `process.kicker` | 160 | 399 | PROSES KERJA / HOW I WORK |
-| `process.h2a` | 161 | 400 | Cara saya / A simple |
-| `process.h2em` | 162 | 401 | bekerja. / process. |
-| `process.desc` | 163 | 402 | Empat langkah sederhana dari ide hingga produksi. |
-| `process.steps` | 164–181 | 403–420 | Bicarakan, Rencanakan, Bangun, Rilis + penjelasannya |
-| `faq.kicker` | 184 | 423 | PERTANYAAN UMUM / FAQ |
-| `faq.h2a` | 185 | 424 | Yang sering / Questions I |
-| `faq.h2em` | 186 | 425 | ditanyakan. / often get. |
-| `faq.desc` | 187 | 426 | Jawaban singkat sebelum kita mulai bekerja sama. |
-| `faq.items` | 188–205 | 427–444 | 4 pertanyaan + jawaban (termasuk baris 195 / 434) |
-| `contact.kicker` | 208 | 447 | HUBUNGI SAYA / GET IN TOUCH |
-| `contact.overline` | 209 | 448 | ADA PROYEK DALAM PIKIR? / HAVE A PROJECT IN MIND? |
-| `contact.h2a` | 210 | 449 | Mari buat / Let's make |
-| `contact.h2em` | 211 | 450 | sesuatu yang hebat. / something great. |
-| `contact.email` | 212 | 451 | Kirim email / Send email |
-| `contact.whatsapp` | 213 | 452 | Chat WhatsApp / Chat on WhatsApp |
-| `contact.downloadCv` | 214 | 453 | Unduh CV / Download CV |
-| `contact.cta` | 215 | 454 | Mulai percakapan / Start a conversation |
-| `contact.form.title` | 217 | 456 | Ceritakan proyek Anda / Tell me about your project |
-| `contact.form.name` | 218 | 457 | Nama / Name |
-| `contact.form.namePlaceholder` | 219 | 458 | Nama Anda / Your name |
-| `contact.form.message` | 220 | 459 | Pesan singkat / Short message |
-| `contact.form.messagePlaceholder` | 221 | 460 | Ceritakan kebutuhan, target, dan perkiraan ... |
-| `contact.form.submit` | 222 | 461 | Kirim via WhatsApp / Send via WhatsApp |
-| `contact.form.note` | 223 | 462 | Form ini membuka WhatsApp dengan pesan ... |
-| `contact.form.template` | 224–225 | 463–464 | `Halo Afnan, saya {name}. ...` |
-| `contact.bottom1` | 227 | 466 | `AFNAN FIRDAUS © 2026` |
-| `contact.bottom2` | 228 | 467 | DIBUAT DENGAN RASA PENASARAN DI INDONESIA |
-| `footer.tagline` | 231 | 475 | Membangun pengalaman web yang rapi, cepat, dan bermakna. / Building web experiences that are polished, fast, and meaningful. |
-| `footer.back` | 232 | 476 | KEMBALI KE ATAS / BACK TO TOP |
-| `footer.copyright` | 233 | 477 | `© {year} Muhamad Afnan Firdaus` |
-| `footer.built` | 234 | 478 | DIBUAT DENGAN REACT & VITE / BUILT WITH REACT & VITE |
-| `chat.open` | 232 | 471 | Buka chat / Open chat |
-| `chat.close` | 233 | 472 | Tutup chat / Close chat |
-| `chat.title` | 234 | 473 | Mari ngobrol / Let's chat |
-| `chat.status` | 235 | 474 | Biasanya membalas dalam beberapa jam ... |
-| `chat.intro` | 236 | 475 | Punya pertanyaan atau ide proyek? ... |
-| `chat.placeholder` | 237 | 476 | Tulis pesan singkat ... / Write a short message ... |
-| `chat.send` | 238 | 477 | Kirim / Send |
-| `chat.quickReplies` | 239 | 478 | Diskusi proyek, Tanya harga, Cek ketersediaan |
+| `process.kicker` | 85 | 242 | PROSES KERJA / HOW I WORK |
+| `process.h2a` | 86 | 243 | Cara saya / A simple |
+| `process.h2em` | 87 | 244 | bekerja. / process. |
+| `process.desc` | 88 | 245 | Empat langkah sederhana dari ide hingga produksi. |
+| `process.steps` | 89–106 | 246–263 | Bicarakan, Rencanakan, Bangun, Rilis + penjelasannya |
+| `faq.kicker` | 109 | 266 | PERTANYAAN UMUM / FAQ |
+| `faq.h2a` | 110 | 267 | Yang sering / Questions I |
+| `faq.h2em` | 111 | 268 | ditanyakan. / often get. |
+| `faq.desc` | 112 | 269 | Jawaban singkat sebelum kita mulai bekerja sama. |
+| `faq.items` | 113–130 | 270–287 | 4 pertanyaan + jawaban |
+| `contact.kicker` | 133 | 290 | HUBUNGI SAYA / GET IN TOUCH |
+| `contact.overline` | 134 | 291 | ADA PROYEK DALAM PIKIR? / HAVE A PROJECT IN MIND? |
+| `contact.h2a` | 135 | 292 | Mari buat / Let's make |
+| `contact.h2em` | 136 | 293 | sesuatu yang hebat. / something great. |
+| `contact.email` | 137 | 294 | Kirim email / Send email |
+| `contact.downloadCv` | 138 | 295 | Unduh CV / Download CV |
+| `contact.form.title` | 140 | 297 | Ceritakan proyek Anda / Tell me about your project |
+| `contact.form.name` | 141 | 298 | Nama / Name |
+| `contact.form.namePlaceholder` | 142 | 299 | Nama Anda / Your name |
+| `contact.form.message` | 143 | 300 | Pesan singkat / Short message |
+| `contact.form.messagePlaceholder` | 144 | 301 | Ceritakan kebutuhan, target, dan perkiraan ... |
+| `contact.form.submit` | 145 | 302 | Kirim via WhatsApp / Send via WhatsApp |
+| `contact.form.note` | 146 | 303 | Form ini membuka WhatsApp dengan pesan ... |
+| `contact.form.template` | 147–148 | 304–305 | `Halo Afnan, saya {name}. ...` |
+| `contact.bottom1` | 150 | 307 | `AFNAN FIRDAUS © 2026` |
+| `contact.bottom2` | 151 | 308 | DIBUAT DENGAN RASA PENASARAN DI INDONESIA |
+| `footer.tagline` | 154 | 311 | Membangun pengalaman web yang rapi, cepat, dan bermakna. / Building web experiences that are polished, fast, and meaningful. |
+| `footer.back` | 155 | 312 | KEMBALI KE ATAS / BACK TO TOP |
+| `footer.copyright` | 156 | 313 | `© {year} Muhamad Afnan Firdaus` |
+| `footer.built` | 157 | 314 | DIBUAT DENGAN REACT & VITE / BUILT WITH REACT & VITE |
 
 ---
 
@@ -197,11 +152,11 @@ Ini **tidak** ada di `i18n.js`. Edit di file ini.
 | File | Baris | Teks ID | Teks EN / catatan |
 |---|---:|---|---|
 | `src/components/Navbar.jsx` | 3 | `Tentang, Proyek, Keahlian, Sertifikat, Proses, FAQ, Kontak` | Label nav bahasa ID. Untuk EN lihat `i18n.js` `nav`. |
-| `src/components/Navbar.jsx` | 62 | `AFNAN/DEV` | Brand. Juga muncul di `Preloader.jsx:111`. |
+| `src/components/Navbar.jsx` | 62 | `AFNAN/DEV` | Brand. Juga muncul di `Preloader.jsx:111` dan `Footer.jsx:11`. |
 | `src/components/Navbar.jsx` | 81, 89 | `ID`, `EN` | Tombol bahasa. |
 | `src/components/Navbar.jsx` | 97 | `Switch to light theme` / `Switch to dark theme` | aria-label tombol tema. |
 | `src/components/Navbar.jsx` | 103, 126 | `Mulai Proyek` | `Start a project` (muncul 2×: desktop & mobile). |
-| `src/components/HeroSection.jsx` | 39–41 | `Muhamad`, `Afnan`, `Firdaus` | Judul besar hero. |
+| `src/components/HeroSection.jsx` | 39–41 | `Muhamad`, `Afnan`, `Firdaus` | Judul besar hero (pengganti `hero.h1a/h1b/h1em`). |
 | `src/components/HeroSection.jsx` | 60 | `AF / {tahun}` | Tahun otomatis dari `new Date()`. |
 | `src/components/HeroSection.jsx` | 65–68 | `React`, `JavaScript`, `Laravel`, `Tailwind CSS` | Tag di samping foto. |
 | `src/components/HeroSection.jsx` | 87 | `{t.hero.base}` | Dari `i18n.js`. |
@@ -211,7 +166,7 @@ Ini **tidak** ada di `i18n.js`. Edit di file ini.
 | `src/components/AboutSection.jsx` | 28 | `AF / {tahun}` | Tahun otomatis. |
 | `src/components/AboutSection.jsx` | 41 | `FAKTA SINGKAT` | `QUICK FACTS`. |
 | `src/components/ServicesSection.jsx` | 11–48 | `UX & UI`, `Web & Mobile App`, `Design & Creative`, `Development` + deskripsi ID/EN | Kartu layanan. |
-| `src/components/ServicesSection.jsx` | 54 | `LAYANAN` | `SERVICES`. Duplikat dengan `pages.services.crumb`. |
+| `src/components/ServicesSection.jsx` | 54 | `LAYANAN` | `SERVICES`. Teks hardcode, tidak ada di `i18n.js`. |
 | `src/components/ServicesSection.jsx` | 60–61 | `Berkolaborasi untuk hasil yang berdampak.` | `Collaborating for impactful results.` |
 | `src/components/ServicesSection.jsx` | 65–66 | `Dari riset dan desain hingga kode produksi — satu alur kerja yang jelas.` | `From research and design to production code — one clear workflow.` |
 | `src/components/SkillsSection.jsx` | 11 | `Dekatkan kursor ke skill` | `Hover a skill`. |
@@ -225,16 +180,15 @@ Ini **tidak** ada di `i18n.js`. Edit di file ini.
 | `src/components/ProjectsSection.jsx` | 100 | `Lihat Detail` | `View detail`. |
 | `src/components/ProjectModal.jsx` | 101–102 | Caption gambar dari `data.js` | `shot.id` / `shot.en`. |
 | `src/components/ProjectModal.jsx` | 112 | `Lihat Repositori` | `View repository`. |
-| `src/components/ContactSection.jsx` | 61 | `WA` | Badge ikon. |
-| `src/components/ContactSection.jsx` | 65 | `BALAS CEPAT VIA WHATSAPP` | `QUICK REPLY ON WHATSAPP`. |
-| `src/components/ContactSection.jsx` | 84 | `AF / CONTACT` | Label dekoratif. |
-| `src/components/ContactSection.jsx` | 119 | `Email disalin` | `Email copied`. |
+| `src/components/ContactSection.jsx` | 51–52 | `Ceritakan idemu. ...` | `Tell me your idea. ...` |
+| `src/components/ContactSection.jsx` | 60 | `AF / CONTACT` | Label dekoratif. |
+| `src/components/ContactSection.jsx` | 95 | `Email disalin` | `Email copied`. |
 | `src/components/ChatWidget.jsx` | 5–7 | `Halo Afnan, saya ingin mendiskusikan sebuah proyek.` | `Hi Afnan, I would like to discuss a project.` |
 | `src/components/ChatWidget.jsx` | 15–16 | `Chat WhatsApp` | `Chat on WhatsApp` (aria-label & title). |
 | `src/components/ChatWidget.jsx` | 18 | `WA` | Teks di tombol chat mengambang. |
 | `src/components/Preloader.jsx` | 111 | `AFNAN/DEV` | Brand saat loading. |
 | `src/components/Icons.jsx` | 117, 125, 145, 153, 161–162 | `National`, `motherbird`, `Adobe`, `SUBWAY`, `[c]`, `codecademy` | Nama badge pada ilustrasi sertifikat. |
-| `src/components/Footer.jsx` | — | Logo `AFNAN/DEV` mengikuti wordmark di navbar/preloader; semua teks footer memakai `t.footer.*`. |
+| `src/components/Footer.jsx` | 11 | Logo `AFNAN/DEV` | Mengikuti wordmark di navbar/preloader; semua teks footer memakai `t.footer.*`. |
 
 ---
 
@@ -266,7 +220,7 @@ Ini **tidak** ada di `i18n.js`. Edit di file ini.
 | 201 | `WHATSAPP_NUMBER` — **nomor WA masih placeholder** |
 | 202 | `EMAIL` |
 
-Chip skill kecil ada di `src/stack.js` baris **2–10**:
+Chip skill kecil ada di `src/stack.js` baris **3–11**:
 `Python`, `React`, `JavaScript`, `Tailwind CSS`, `PHP`, `Laravel`, `MySQL`.
 
 ---
@@ -287,13 +241,13 @@ Kalau Anda ubah satu tapi web tidak berubah, cek pasangannya:
 
 | Teks | Tempat 1 | Tempat 2 |
 |---|---|---|
-| `Afnan Firdaus \| Portofolio` | `index.html:34` | `i18n.js:6` / `245` |
-| `Portofolio Afnan Firdaus — full-stack developer ...` | `index.html:35` | `i18n.js:7–8` / `246–247` |
-| `BERDOMISILI DI INDONESIA` | `i18n.js:86` / `325` | `HeroSection.jsx:92` |
-| `KEMBALI KE ATAS` | `i18n.js:230` / `469` | `Footer.jsx:35` |
-| `LAYANAN` / `SERVICES` | `i18n.js:40` / `279` | `ServicesSection.jsx:54` |
-| `AFNAN/DEV` | `Navbar.jsx:62` | `Preloader.jsx:111` |
-| `Muhamad Afnan Firdaus` | `HeroSection.jsx:39–41` | `Footer.jsx:10` |
+| `Afnan Firdaus \| Portofolio` | `index.html:34` | `i18n.js:6` / `163` |
+| `Portofolio Afnan Firdaus — full-stack developer ...` | `index.html:35` | `i18n.js:7–8` / `164–165` |
+| `BERDOMISILI DI INDONESIA` | `i18n.js:20` / `177` | `HeroSection.jsx:92` |
+| `AFNAN/DEV` | `Navbar.jsx:62` | `Preloader.jsx:111`, `Footer.jsx:11` |
+| `Muhamad Afnan Firdaus` | `HeroSection.jsx:39–41` | `i18n.js:156` / `313` (`footer.copyright`) |
+
+Catatan: `KEMBALI KE ATAS` dan `LAYANAN / SERVICES` sekarang hanya punya satu sumber masing-masing (`i18n.js:155`/`312` dan `ServicesSection.jsx:54`).
 
 ---
 
@@ -303,7 +257,7 @@ Misal mau mengubah kalimat hero:
 
 1. Lihat di web: `Halo, saya Afnan Firdaus — full-stack developer ...`
 2. Ctrl+Shift+F → cari `Halo, saya Afnan Firdaus`.
-3. Hasil: `src/i18n.js:83` (dan `:322` untuk English).
+3. Hasil: `src/i18n.js:17` (dan `:174` untuk English).
 4. Edit isi dalam tanda kutip:
 
    ```js
@@ -311,6 +265,6 @@ Misal mau mengubah kalimat hero:
      'Halo, saya Afnan Firdaus — full-stack developer yang membangun pengalaman web modern, rapi, dan berguna.',
    ```
 
-5. Ubah juga baris **322** kalau mau versi English ikut berubah.
+5. Ubah juga baris **174** kalau mau versi English ikut berubah.
 6. Simpan (UTF-8). Cek di browser.
 7. Jalankan `npm run build` kalau mau publish.

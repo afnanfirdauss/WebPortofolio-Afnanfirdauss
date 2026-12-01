@@ -18,12 +18,7 @@ export default function Cursor() {
     const dot = dotRef.current
     if (!spot || !ring || !dot) return undefined
 
-    const reduceMotion =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
     const target = { x: window.innerWidth / 2, y: -400 }
-    const follow = { x: target.x, y: target.y }
     let active = false
     let frame = 0
     const label = ring.firstElementChild
@@ -34,8 +29,6 @@ export default function Cursor() {
 
       if (!active) {
         active = true
-        follow.x = target.x
-        follow.y = target.y
         ring.classList.add('on')
         dot.classList.add('on')
       }
@@ -72,10 +65,7 @@ export default function Cursor() {
       spot.style.transform = `translate3d(${target.x - 260}px,${target.y - 260}px,0)`
       spot.style.backgroundPosition = `${260 - target.x}px ${260 - target.y}px`
 
-      follow.x += (target.x - follow.x) * (reduceMotion ? 1 : 0.2)
-      follow.y += (target.y - follow.y) * (reduceMotion ? 1 : 0.2)
-
-      ring.style.transform = `translate3d(${follow.x}px,${follow.y}px,0) scale(var(--cur-scale,1))`
+      ring.style.transform = `translate3d(${target.x}px,${target.y}px,0) scale(var(--cur-scale,1))`
       dot.style.transform = `translate3d(${target.x}px,${target.y}px,0)`
     }
 
