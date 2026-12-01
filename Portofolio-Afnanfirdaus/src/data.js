@@ -1,3 +1,5 @@
+import sertifikatImage from './assets/sertifikat/sertifikat.jpeg'
+
 const shot = (name) => `${import.meta.env.BASE_URL}screenshots/${name}`
 
 export const CV_URL = `${import.meta.env.BASE_URL}cv/CV-Muhamad-Afnan-Firdaus.pdf`
@@ -193,7 +195,7 @@ export const certificates = [
     issuer: 'SERTIFIKAT',
     year: '2025',
     tag: 'SERTIFIKAT',
-    image: shot('sertifikat.jpeg'),
+    image: sertifikatImage,
   },
 ]
 

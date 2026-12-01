@@ -836,7 +836,6 @@ html[data-theme='light'] .hero-title .outline {
 .cta svg,
 .btn-w svg,
 .btn-o svg,
-.ch-go svg,
 .back-top svg,
 .go svg,
 .pc-open svg,
@@ -848,8 +847,7 @@ html[data-theme='light'] .hero-title .outline {
 
 .cta:hover svg,
 .go:hover svg,
-.pc-open:hover svg,
-.ch-go:hover svg {
+.pc-open:hover svg {
   transform: translate(3px, -3px);
 }
 
@@ -1065,10 +1063,17 @@ html[data-theme='light'] .hero-title .outline {
 
 .ticker-track {
   display: flex;
-  gap: 3rem;
   width: max-content;
   will-change: transform;
   transform: translate3d(0, 0, 0);
+}
+
+.ticker-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 3rem;
+  padding-right: 3rem;
 }
 
 .ticker-track span {
@@ -2066,70 +2071,6 @@ html[data-theme='light'] .hero-title .outline {
   line-height: 1.7;
 }
 
-.ch-primary {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 1.4rem;
-  max-width: 900px;
-  margin: 0 auto 2rem;
-  padding: clamp(1.2rem, 2.6vw, 1.8rem);
-  border: 1px solid var(--line);
-  border-radius: 1.4rem;
-  background: var(--invert-bg);
-  color: var(--invert-text);
-}
-
-.ch-primary .ic {
-  display: grid;
-  place-items: center;
-  width: 3.4rem;
-  height: 3.4rem;
-  border: 1px solid var(--invert-text);
-  border-radius: 1rem;
-  background: var(--invert-text);
-  color: var(--invert-bg);
-  font-size: 0.85rem;
-  font-weight: 800;
-}
-
-.ch-tx {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-width: 0;
-}
-
-.ch-primary small {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: color-mix(in srgb, var(--invert-text) 62%, transparent);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
-
-.ch-primary small .dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--invert-text);
-  animation: ping 2.2s infinite;
-}
-
-.ch-primary b {
-  font-size: clamp(1.3rem, 2.6vw, 1.7rem);
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-}
-
-.ch-note {
-  color: color-mix(in srgb, var(--invert-text) 60%, transparent);
-  font-size: 0.78rem;
-}
-
-.ch-go,
 .btn-w {
   display: inline-flex;
   align-items: center;
@@ -2146,7 +2087,6 @@ html[data-theme='light'] .hero-title .outline {
   transition: transform 0.25s var(--ease), box-shadow 0.25s;
 }
 
-.ch-go:hover,
 .btn-w:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 30px color-mix(in srgb, var(--invert-text) 28%, transparent);
@@ -2287,36 +2227,48 @@ html[data-theme='light'] .hero-title .outline {
 /* -------------------------------------------------------------- footer */
 
 .ft {
-  padding: clamp(3rem, 7vh, 5rem) clamp(1.25rem, 4vw, 4rem) 2rem;
+  padding: clamp(1.75rem, 4vh, 2.5rem) clamp(1.25rem, 4vw, 4rem) 1.25rem;
   border-top: 1px solid var(--line);
   background: var(--bg);
 }
 
 .ft-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr auto;
-  align-items: start;
-  gap: 2rem;
+  grid-template-columns: 1.4fr auto auto;
+  align-items: center;
+  gap: 1.5rem;
 }
 
-.ft-grid h2 {
-  font-size: 1.5rem;
+.ft-logo {
+  display: inline-flex;
+  font-size: 1.35rem;
+  font-weight: 800;
   letter-spacing: -0.04em;
+}
+
+.ft-logo span {
+  color: var(--muted);
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.ft-logo:hover span {
+  color: var(--text);
 }
 
 .ft-grid p {
   max-width: 40ch;
-  margin-top: 0.5rem;
+  margin-top: 0.35rem;
   color: var(--muted);
-  font-size: 0.88rem;
-  line-height: 1.6;
+  font-size: 0.82rem;
+  line-height: 1.5;
 }
 
 .ft-links {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
 }
 
 .ft-links a {
@@ -2355,8 +2307,8 @@ html[data-theme='light'] .hero-title .outline {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 3rem;
-  padding-top: 1.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--line);
   color: var(--faint);
   font-size: 0.68rem;
@@ -2869,16 +2821,6 @@ html[data-theme='light'] .hero-title .outline {
 
   .form-row {
     grid-template-columns: 1fr;
-  }
-
-  .ch-primary {
-    grid-template-columns: auto 1fr;
-    gap: 0.9rem;
-  }
-
-  .ch-primary .ch-go {
-    grid-column: 1 / -1;
-    justify-content: center;
   }
 
   .contact-bottom,

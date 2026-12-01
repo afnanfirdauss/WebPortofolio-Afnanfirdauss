@@ -8,10 +8,6 @@ export default function ContactSection({ lang, t }) {
   const [copied, setCopied] = useState(false)
   const [sent, setSent] = useState(false)
 
-  const greeting = isId
-    ? 'Halo Afnan, saya ingin mendiskusikan sebuah proyek.'
-    : 'Hi Afnan, I would like to discuss a project.'
-
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL)
@@ -55,26 +51,6 @@ export default function ContactSection({ lang, t }) {
               ? 'Ceritakan idemu. Saya akan membantu merangkai kebutuhan, desain, dan kode menjadi produk yang siap dipakai.'
               : 'Tell me your idea. I will help turn requirements, design, and code into a product that is ready to use.'}
           </p>
-        </div>
-
-        <div className="ch-primary" data-reveal>
-          <span className="ic" aria-hidden="true">WA</span>
-          <div className="ch-tx">
-            <small>
-              <span className="dot" aria-hidden="true" />
-              {isId ? 'BALAS CEPAT VIA WHATSAPP' : 'QUICK REPLY ON WHATSAPP'}
-            </small>
-            <b>{WHATSAPP_NUMBER.replace(/^62/, '+62 ')}</b>
-            <span className="ch-note">{t.chat.status}</span>
-          </div>
-          <a
-            className="ch-go"
-            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(greeting)}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {t.contact.whatsapp} <ArrowUpRight />
-          </a>
         </div>
 
         <div className="contact-cols">

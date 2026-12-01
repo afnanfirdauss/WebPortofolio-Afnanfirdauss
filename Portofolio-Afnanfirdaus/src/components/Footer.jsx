@@ -1,18 +1,16 @@
 import { GithubIcon, ArrowUpRight } from './Icons'
 import { EMAIL, WHATSAPP_NUMBER } from '../data'
 
-export default function Footer({ lang }) {
+export default function Footer({ t }) {
   return (
     <footer className="ft">
       <div className="sec-wrap">
         <div className="ft-grid">
           <div>
-            <h2>Muhamad Afnan Firdaus</h2>
-            <p>
-              {lang === 'id'
-                ? 'Membangun pengalaman web yang rapi, cepat, dan bermakna.'
-                : 'Building web experiences that are polished, fast, and meaningful.'}
-            </p>
+            <a className="ft-logo" href="#home" aria-label={`AFNAN/DEV — ${t.footer.back}`}>
+              AFNAN<span>/DEV</span>
+            </a>
+            <p>{t.footer.tagline}</p>
           </div>
 
           <div className="ft-links">
@@ -32,13 +30,13 @@ export default function Footer({ lang }) {
           </div>
 
           <a className="back-top" href="#home">
-            {lang === 'id' ? 'KEMBALI KE ATAS' : 'BACK TO TOP'} <span aria-hidden="true">↑</span>
+            {t.footer.back} <span aria-hidden="true">↑</span>
           </a>
         </div>
 
         <div className="copy">
-          <span>© {new Date().getFullYear()} Muhamad Afnan Firdaus</span>
-          <span>{lang === 'id' ? 'DIBUAT DENGAN REACT & TAILWIND' : 'BUILT WITH REACT & TAILWIND'}</span>
+          <span>{t.footer.copyright.replace('{year}', new Date().getFullYear())}</span>
+          <span>{t.footer.built}</span>
         </div>
       </div>
     </footer>

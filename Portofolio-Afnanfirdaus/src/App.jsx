@@ -171,7 +171,7 @@ export default function App() {
         <ContactSection lang={lang} t={t} />
       </main>
 
-      <Footer lang={lang} />
+      <Footer t={t} />
       <ChatWidget lang={lang} />
 
       {activeProject && (

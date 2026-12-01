@@ -175,7 +175,10 @@ const t = translations[lang]
 | `contact.form.template` | 224–225 | 463–464 | `Halo Afnan, saya {name}. ...` |
 | `contact.bottom1` | 227 | 466 | `AFNAN FIRDAUS © 2026` |
 | `contact.bottom2` | 228 | 467 | DIBUAT DENGAN RASA PENASARAN DI INDONESIA |
-| `footer.back` | 230 | 469 | KEMBALI KE ATAS / BACK TO TOP |
+| `footer.tagline` | 231 | 475 | Membangun pengalaman web yang rapi, cepat, dan bermakna. / Building web experiences that are polished, fast, and meaningful. |
+| `footer.back` | 232 | 476 | KEMBALI KE ATAS / BACK TO TOP |
+| `footer.copyright` | 233 | 477 | `© {year} Muhamad Afnan Firdaus` |
+| `footer.built` | 234 | 478 | DIBUAT DENGAN REACT & VITE / BUILT WITH REACT & VITE |
 | `chat.open` | 232 | 471 | Buka chat / Open chat |
 | `chat.close` | 233 | 472 | Tutup chat / Close chat |
 | `chat.title` | 234 | 473 | Mari ngobrol / Let's chat |
@@ -231,12 +234,7 @@ Ini **tidak** ada di `i18n.js`. Edit di file ini.
 | `src/components/ChatWidget.jsx` | 18 | `WA` | Teks di tombol chat mengambang. |
 | `src/components/Preloader.jsx` | 111 | `AFNAN/DEV` | Brand saat loading. |
 | `src/components/Icons.jsx` | 117, 125, 145, 153, 161–162 | `National`, `motherbird`, `Adobe`, `SUBWAY`, `[c]`, `codecademy` | Nama badge pada ilustrasi sertifikat. |
-| `src/components/Footer.jsx` | 10 | `Muhamad Afnan Firdaus` | Nama di footer. |
-| `src/components/Footer.jsx` | 12–14 | `Membangun pengalaman web yang rapi, cepat, dan bermakna.` | `Building web experiences that are polished, fast, and meaningful.` |
-| `src/components/Footer.jsx` | 19–31 | `GitHub`, `Email`, `WhatsApp` | Label tautan. |
-| `src/components/Footer.jsx` | 35 | `KEMBALI KE ATAS` | `BACK TO TOP`. **Duplikat** dengan `footer.back`. |
-| `src/components/Footer.jsx` | 40 | `© {tahun} Muhamad Afnan Firdaus` | Tahun otomatis. |
-| `src/components/Footer.jsx` | 41 | `DIBUAT DENGAN REACT & TAILWIND` | `BUILT WITH REACT & TAILWIND`. |
+| `src/components/Footer.jsx` | — | Logo `AFNAN/DEV` mengikuti wordmark di navbar/preloader; semua teks footer memakai `t.footer.*`. |
 
 ---
 

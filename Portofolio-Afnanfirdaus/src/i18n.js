@@ -227,7 +227,12 @@ export const translations = {
       bottom1: 'AFNAN FIRDAUS © 2026',
       bottom2: 'DIBUAT DENGAN RASA PENASARAN DI INDONESIA',
     },
-    footer: { back: 'KEMBALI KE ATAS' },
+    footer: {
+      tagline: 'Membangun pengalaman web yang rapi, cepat, dan bermakna.',
+      back: 'KEMBALI KE ATAS',
+      copyright: '© {year} Muhamad Afnan Firdaus',
+      built: 'DIBUAT DENGAN REACT & VITE',
+    },
     chat: {
       open: 'Buka chat',
       close: 'Tutup chat',
@@ -466,7 +471,12 @@ export const translations = {
       bottom1: 'AFNAN FIRDAUS © 2026',
       bottom2: 'MADE WITH CURIOSITY IN INDONESIA',
     },
-    footer: { back: 'BACK TO TOP' },
+    footer: {
+      tagline: 'Building web experiences that are polished, fast, and meaningful.',
+      back: 'BACK TO TOP',
+      copyright: '© {year} Muhamad Afnan Firdaus',
+      built: 'BUILT WITH REACT & VITE',
+    },
     chat: {
       open: 'Open chat',
       close: 'Close chat',
