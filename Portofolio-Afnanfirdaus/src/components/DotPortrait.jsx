@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import portrait from '../assets/afnan.jpeg'
+import portrait from '../assets/anang.jpeg'
 
 const SETTINGS = {
   fill: 0.94,

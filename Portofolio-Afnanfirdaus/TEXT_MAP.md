@@ -187,7 +187,6 @@ Ini **tidak** ada di `i18n.js`. Edit di file ini.
 | `src/components/ChatWidget.jsx` | 15–16 | `Chat WhatsApp` | `Chat on WhatsApp` (aria-label & title). |
 | `src/components/ChatWidget.jsx` | 18 | `WA` | Teks di tombol chat mengambang. |
 | `src/components/Preloader.jsx` | 111 | `AFNAN/DEV` | Brand saat loading. |
-| `src/components/Icons.jsx` | 117, 125, 145, 153, 161–162 | `National`, `motherbird`, `Adobe`, `SUBWAY`, `[c]`, `codecademy` | Nama badge pada ilustrasi sertifikat. |
 | `src/components/Footer.jsx` | 11 | Logo `AFNAN/DEV` | Mengikuti wordmark di navbar/preloader; semua teks footer memakai `t.footer.*`. |
 
 ---

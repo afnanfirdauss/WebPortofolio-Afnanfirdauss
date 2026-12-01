@@ -1,26 +1,14 @@
 import { referenceIcons } from '../referenceIcons'
 
 const techMap = {
-  TypeScript: 'ts',
   JavaScript: 'js',
   React: 'react',
-  'Next.js': 'next',
   'Tailwind CSS': 'tailwind',
-  'Node.js': 'node',
-  Express: 'express',
   Laravel: 'laravel',
   PHP: 'php',
   'PHP / Laravel': 'laravel',
   Python: 'python',
-  PostgreSQL: 'postgres',
   MySQL: 'mysql',
-  Docker: 'docker',
-  AWS: 'aws',
-  OpenAI: 'openai',
-  Gemini: 'gemini',
-  'Google Gemini': 'gemini',
-  n8n: 'n8n',
-  'Three.js': 'three',
 }
 
 const escapeXmlChar = (character) =>
